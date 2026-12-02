@@ -94,7 +94,8 @@ class ZanzibarProcessor {
 
         syntheticBeans.produce(
                 SyntheticBeanBuildItem.configure(DefaultUserExtractor.class)
-                        .defaultBean()
+                        .reserve(true)
+                        .priority(0)
                         .scope(ApplicationScoped.class)
                         .supplier(defaultUserExtractor)
                         .done());
